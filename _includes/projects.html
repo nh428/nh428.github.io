@@ -27,7 +27,7 @@
     {% for project in site.data.settings.projects %}
       {% if project.size == size %}
       <a class="project-unit" href="{{ site.github.url }}/projects/{{ project.url }}" data-tags="{{ project.tags | join: ' ' }}">
-        <img class="project-image" src="{{ site.github.url }}/assets/img/thumbs/{{ project.image }}" alt="" width="1200" height="600">
+        <img class="project-image" src="{{ site.github.url }}/assets/img/thumbs/{{ project.image }}" alt="" width="1000" height="900">
         <span class="project-overlay">
           <strong>{{ project.name }}</strong>
           <span class="project-blurb">{{ project.blurb }}</span>
