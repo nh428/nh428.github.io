@@ -1,17 +1,37 @@
 .page-content
-  width: 450px
-  margin: 30px
+  max-width: 720px
+  margin: 0 auto 30px
+  padding: 0 15px
+  color: #444
   h1
     line-height: 1.5
+    letter-spacing: 0
     color: black
     font:
-      size: 30px
+      size: 28px
       weight: 700
   p
-    line-height: 1.5
+    line-height: 1.6
     font:
       size: 16px
 
+.about
+  display: flex
+  align-items: flex-start
+  gap: 40px
+  img
+    width: 220px
+    height: 220px
+    flex-shrink: 0
+    border-radius: 50%
+    object-fit: cover
+
+.resume-image
+  width: 100%
+  border: 1px solid #ddd
+
 @media (max-width: 768px)
-  .page-content
-    width: 80vw
+  .about
+    flex-direction: column-reverse
+    align-items: center
+    gap: 20px

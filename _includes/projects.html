@@ -1,107 +1,44 @@
 <section>
- <style>
-  .home-intro-text {
-    max-width: 700px;
-    margin: 35px auto 20px;
-    padding: 0 30px;
-    text-align: center;
-  }
-
-  .home-intro-text p {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.6;
-  }
- </style>
- <!-- <style>
-  .home-intro {
-    width: clamp(300px, 80vw, 950px);
-    margin: 35px auto 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 35px;
-  }
-
-  .home-intro-img {
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center center;
-    display: block;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-  }
-
-  .home-intro-text {
-    max-width: 560px;
-  }
-
-  .home-intro-text p {
-    text-align: left;
-    line-height: 1.6;
-    font-size: 17px;
-    margin: 0;
-  }
-
-  @media (max-width: 768px) {
-    .home-intro {
-      flex-direction: column;
-      text-align: center;
-      gap: 20px;
-    }
-
-    .home-intro-img {
-      width: 220px;
-      height: 220px;
-    }
-
-    .home-intro-text p {
-      text-align: center;
-    }
-  }
-</style>
-
-<div class="home-intro">
-  <img 
-    src="{{ site.github.url }}/assets/better_headshot.jpg" 
-    alt="My Headshot" 
-    class="home-intro-img">
--->
   <div class="home-intro-text">
     <p>
-      Welcome to my personal portfolio! Click any of my projects to learn more about what I do.
+      Hi, I'm Nate, an Electrical and Computer Engineering student at Cornell. I design hardware, from transistors in Cadence to
+      Verilog on FPGAs to the high voltage wiring on a race car. Click any of my projects to learn more about what I do.
+    </p>
+    <p class="home-intro-status">
+      Looking for a <strong>Summer 2027 internship</strong>. Here is <a href="{{ site.github.url }}/contact">my resume</a>,
+      or <a href="mailto:{{ site.email }}">send me an email</a>.
     </p>
   </div>
-<!-- </div> -->
 
   <div class="project-filter">
     <span class="project-filter-label">Filters:</span>
 
     <button class="project-filter-btn active" data-filter="all">All</button>
-    <button class="project-filter-btn" data-filter="embedded-design">Embedded Design</button>
-    <button class="project-filter-btn" data-filter="robotics">Robotics</button>
+    <button class="project-filter-btn" data-filter="analog-ic">Analog IC Design</button>
     <button class="project-filter-btn" data-filter="rtl-design">RTL Design</button>
+    <button class="project-filter-btn" data-filter="embedded-design">Embedded Design</button>
     <button class="project-filter-btn" data-filter="pcb-development">PCB Development</button>
+    <button class="project-filter-btn" data-filter="robotics">Robotics</button>
+    <button class="project-filter-btn" data-filter="fsae">Formula SAE</button>
   </div>
 
-  <div class="project-container">
+  {% assign sizes = "large,small" | split: "," %}
+  {% for size in sizes %}
+  {% if size == "small" %}<h2 class="project-more">More projects</h2>{% endif %}
+  <div class="project-container project-container-{{ size }}">
     {% for project in site.data.settings.projects %}
-      <a href="{{ site.github.url }}/projects/{{ project.url }}">
-        <div 
-          class="project-unit" 
-          data-folder="{{ site.github.url }}/projects/{{ project.url }}"
-          data-tags="{{ project.tags | join: ' ' }}"
-          style="background-image: url('{% if project.image %}{{ project.image }}{% else %}{{ site.github.url }}/assets/img/projects/{{ project.url }}/thumbnail.png{% endif %}')">
-
-          <div class="project-overlay">
-            <strong>{{ project.name }} <i class="fa fa-arrow-right" aria-hidden="true"></i></strong>
-          </div>
-        </div>
+      {% if project.size == size %}
+      <a class="project-unit" href="{{ site.github.url }}/projects/{{ project.url }}" data-tags="{{ project.tags | join: ' ' }}">
+        <span class="project-image" style="background-image: url('{{ site.github.url }}/assets/img/thumbs/{{ project.image }}')"></span>
+        <span class="project-caption">
+          <strong>{{ project.name }} <i class="fa fa-arrow-right" aria-hidden="true"></i></strong>
+          <span>{{ project.blurb }}</span>
+        </span>
       </a>
+      {% endif %}
     {% endfor %}
   </div>
+  {% endfor %}
 </section>
 
 <script>

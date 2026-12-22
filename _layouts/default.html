@@ -2,14 +2,11 @@
 ---
 
 <!DOCTYPE html>
-<html class="">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.data.settings.seo.description }}">
-    <meta rel="author" href="{{ site.data.settings.seo.rel-author }}">
-    <meta rel="publisher" href="{{ site.data.settings.seo.rel-publisher }}">
     <title>
       {% if page.title == "Home" %}
         {{ site.title }}
@@ -19,23 +16,23 @@
     </title>
     <link rel="stylesheet" href="{{ site.github.url }}/assets/css/all.css">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
-    <!--[if lt IE 9]><script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
     <!-- Use Atom -->
     {% feed_meta %}
+    {% if page.math %}
     <script type="text/javascript" async
       src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML">
     </script>
+    {% endif %}
     {% include analytics.html %}
     <!-- Use Jekyll SEO plugin -->
-    {% seo %}
+    {% seo title=false %}
   </head>
   <body>
-    <div class="site-container">
+    <div class="site-container{% if page.layout == 'home' %} site-container-wide{% endif %}">
       {% include header.html %}
       {{ content }}
       {% include footer.html %}
     </div>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
   </body>
 </html>

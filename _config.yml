@@ -10,15 +10,15 @@ title: Nate Haris
 subtitle: nh428@cornell.edu
 email: nh428@cornell.edu
 description: > 
-  Personal Portfolio showcasing some of my engineering and design projects. Updated over time as projects progress.
+  Nate Haris, Electrical and Computer Engineering at Cornell. Projects in analog IC design, FPGAs, computer architecture, PCBs, and race car electronics.
 baseurl: "" # Leave empty for username.github.io
 url: "https://nh428.github.io" # Your site URL
 
 # User settings
 username: Nate Haris
-user_description: Electrical Engineer | Software Designer | Computer Arichitect
+user_description: Electrical Engineer | Hardware Designer | Computer Architect
 user_title: Nate Haris
 
 # Social media links (optional)
 github_username: nh428
-linkedin_username: nh428
+linkedin_username: nateharis

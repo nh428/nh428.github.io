@@ -3,11 +3,15 @@ layout: default
 ---
 
 <section>
-  <div class="post-container">
-    <h4 class="project-title">{{ page.title }}</h4>
+  <article class="post-container">
+    <h1 class="project-title">{{ page.title }}</h1>
+    {% if page.context %}<p class="project-context">{{ page.context }}</p>{% endif %}
+    {% if page.skills %}
+    <ul class="project-skills">
+      {% for s in page.skills %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+    {% endif %}
     <div class="project-load">{{ content }}</div>
-  </div>
-  {% if site.data.settings.disqus.comments %}
-    {% include disqus.html %}
-  {% endif %}
+    <p class="project-back"><a href="{{ site.github.url }}/">&larr; All projects</a></p>
+  </article>
 </section>

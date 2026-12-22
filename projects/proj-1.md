@@ -1,63 +1,68 @@
 ---
 layout: post
-title: 'ARG26 Dash'
+title: 'Race Car Dashboard PCB'
+description: 'Custom dashboard PCB and firmware for the ARG26 electric race car, from component selection through competition at FSAE 2026.'
+image: /assets/img/thumbs/dash.jpg
+context: 'Summer 2025 to June 2026. Cornell Racing (Formula SAE Electric), ARG26 car.'
+skills: ['Altium Designer', 'PCB bring-up', 'Embedded C++', 'CAN bus', 'SPI', 'Display graphics', 'Harnessing']
 ---
-**I am currently working on developing a custom dashboard for the student built race car (named ARG26) I work on for my project team at Cornell.**
 
----
+I designed, built, and programmed the dashboard for ARG26, the electric race car built by my project team at Cornell. It is the main interface between the car and everyone who works with it: it shows the driver speed, battery charge, and system state, and it gives the rest of the team debug screens for the car's internal systems.
 
-**6/20/26:** Full racecar performed at FSAE 2026, placing 9th. 
+I took it from a blank page to competition, including the part selection, schematic, layout, soldering, testing, firmware, and integration. The car went on to place 9th at FSAE 2026 with the dash on board.
 
-<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-  <img src="/assets/img/projects/proj-1/SZ679642.JPG" alt="Racecar Racing" style="width:45%; border-radius:10px;">
-  <img src="/assets/img/projects/proj-1/image.png" alt="Dashboard" style="width:45%; border-radius:10px;">
+<div class="fig-row">
+{% include fig.html src="proj-1/SZ679642.JPG" alt="ARG26 race car on track" cap="ARG26 on track." %}
+{% include fig.html src="proj-1/image.png" alt="Dashboard showing the tractive system active at 493 volts" cap="The dash running, with the tractive system active." %}
 </div>
 
-**2/28/26:** Mounted dashboard to racecar, reading internal states correctly! 
+#### Build log
 
-<img src="/assets/img/projects/proj-1/dashoncar.JPG" alt="Mounted Dashboard" width="600">
+**6/20/26:** Full race car performed at FSAE 2026, placing 9th.
 
-**1/20/26:** Designed multiple custom screens for different debugging modes, communciating internal systems data. Tested physical integration with the chassis and configured driver input support.
+**2/28/26:** Mounted the dashboard on the race car, reading internal states correctly!
 
-<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-  <img src="/assets/img/projects/proj-1/DebugV2.jpeg" alt="Functional Dashboard" style="width:45%; border-radius:10px;">
-  <img src="/assets/img/projects/proj-1/DebugFin.png" alt="Dashboard Screen Editor" style="width:45%; border-radius:10px;">
+{% include fig.html src="proj-1/dashoncar.JPG" alt="Dashboard mounted in the car" w="450" %}
+
+**1/20/26:** Designed multiple custom screens for different debugging modes, communicating data from the car's internal systems. Tested physical integration with the chassis and set up driver input.
+
+<div class="fig-row">
+{% include fig.html src="proj-1/DebugV2.jpeg" alt="Dashboard running a debug screen on the bench" %}
+{% include fig.html src="proj-1/DebugFin.png" alt="Dashboard screen in the editor" %}
 </div>
 
-**12/8/25**: Implemented library support, forking FT81xMania's GDSTx repository. This library allowed for me to utilize advanced EVE display list commands on my specific hardware
+**12/8/25:** Added library support by forking FT81xMania's GDSTx repository. This let me use advanced EVE display list commands on my specific hardware.
 
-**11/15/25:** Created custom scripts to directly access coprocessor graphics commands through register manipulation in the coprocessor RAM. Used low level register maniuplation to display graphics on the screen.
+**11/15/25:** Wrote custom low-level code to drive the graphics coprocessor directly, by manipulating registers in its RAM. First graphics on the screen!
 
-<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-  <img src="/assets/img/projects/proj-1/screen.jpg" alt="Functional Dashboard" style="width:45%; border-radius:10px;">
-  <img src="/assets/img/projects/proj-1/helloworld_code.png" alt="Low level code driving screen" style="width:45%; border-radius:10px;">
+<div class="fig-row">
+{% include fig.html src="proj-1/screen.jpg" alt="First graphics on the display" %}
+{% include fig.html src="proj-1/helloworld_code.png" alt="Low-level code driving the screen" %}
 </div>
 
-**10/25/25:** Tested on board CAN bus technology, created a custom harness and successfully sent and recieved data over CAN.
+**10/25/25:** Tested the onboard CAN bus. Made a custom harness and successfully sent and received data over CAN.
 
-<img src="/assets/img/projects/proj-1/IMG_0583.jpg" alt="CAN Bus Testing" width="400">
+{% include fig.html src="proj-1/IMG_0583.jpg" alt="CAN bus test setup" w="400" %}
 
-**10/24/25:** Completely continuity tested board, found and corrected physical errors in board (shorted terminals and faulty components).
+**10/24/25:** Continuity tested the entire board, then found and fixed the physical errors (shorted terminals and faulty components).
 
-<img src="/assets/img/projects/proj-1/IMG_0584.jpg" alt="Fully brought up board" width="400">
+{% include fig.html src="proj-1/IMG_0584.jpg" alt="Fully assembled board" w="400" %}
 
-**10/20/25:** Board arrived, brought up board using solder oven and hand soldering.
+**10/20/25:** Board arrived. Assembled it with a solder oven and hand soldering.
 
-<img src="/assets/img/projects/proj-1/IMG_0556.jpeg" alt="Board Bringup" width="400">
+{% include fig.html src="proj-1/IMG_0556.jpeg" alt="Board being prepared for soldering" w="400" %}
 
-**10/4/25:** Revised board, finialized layout. Ordered board.
+**10/4/25:** Revised the board, finalized the layout, and ordered it.
 
-<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-  <img src="/assets/img/projects/proj-1/schematic3D.png" alt="3D Board Schematic" style="width:45%; border-radius:10px;">
-  <img src="/assets/img/projects/proj-1/schematic2D.png" alt="2D Board Schematic" style="width:45%; border-radius:10px;">
+<div class="fig-row">
+{% include fig.html src="proj-1/schematic3D.png" alt="3D view of the board" cap="3D view." %}
+{% include fig.html src="proj-1/schematic2D.png" alt="Board layout" cap="Layout." %}
 </div>
 
-**9/29/25:** Finished [Preliminary Design Report](https://docs.google.com/document/d/1wmj2EkKXVpfNvsFNHgp13AmDA0lCqhSfUNw64zUEh54/edit?usp=sharing), got feedback from professors.
+**9/29/25:** Finished the [Preliminary Design Report](https://docs.google.com/document/d/1wmj2EkKXVpfNvsFNHgp13AmDA0lCqhSfUNw64zUEh54/edit?usp=sharing) and got feedback from professors.
 
-**9/20/25:** Finished first layout of board.
+**9/20/25:** Finished the first layout of the board.
 
-**8/14/25:** Presented research in a [Summer Design Report](https://docs.google.com/document/d/1WKc7Q3VKmvlFOh2o1Y_aCp5rCdYjmxY-hWMD89qIQBE/edit?usp=sharing), started work on layout in Altium.
+**8/14/25:** Presented my research in a [Summer Design Report](https://docs.google.com/document/d/1WKc7Q3VKmvlFOh2o1Y_aCp5rCdYjmxY-hWMD89qIQBE/edit?usp=sharing) and started the layout in Altium.
 
-**Summer '25:** Researched design aspects of dashboards, picked out components and diagramed board function.
-
-
+**Summer '25:** Researched dashboard design, picked out components, and diagrammed the board's functions.

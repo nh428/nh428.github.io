@@ -1,11 +1,17 @@
 ---
 layout: post
-title: 'ARG25 BMS Test'
+title: 'Battery Management System Test PCB'
+description: 'A high voltage test board for verifying the battery management system on the ARG25 electric race car.'
+image: /assets/img/thumbs/bms.jpg
+context: 'Cornell Racing (Formula SAE Electric), ARG25 car.'
+skills: ['Altium Designer', 'High voltage PCB', 'PCB bring-up', 'Bench testing']
 ---
 
-Created a custom test board for the battery management system of Cornell Racing's ARG25 race car. I designed, brought up, and tested with this board to ensure pack voltage was being correctly read with striking accuracy. I worked with +120V in a high voltage section of the board, as well as low voltage in voltage dividers. This was my pilot project in Altium Designer. Attached are pictures of the schematic diagrams.
+I designed and built a test board for the battery management system (BMS) on ARG25, Cornell Racing's electric race car. The BMS has to know the voltage of the battery pack at all times to keep it safe, and this board let us check on the bench that it was reading it correctly.
 
-<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-  <img src="/assets/img/projects/proj-2/schematic3D.png" alt="3D Board Schematic" style="width:45%; border-radius:10px;">
-  <img src="/assets/img/projects/proj-4/thumbnail.png" alt="2D Board Schematic" style="width:45%; border-radius:10px;">
+The board has a high voltage section that handles over 120 V, separated from a low voltage section fed through voltage dividers. I designed it, assembled it, brought it up, and ran the tests with it. This was my first project in Altium Designer. I went on to use it for [the dashboard on the next car, ARG26](/projects/proj-1).
+
+<div class="fig-row">
+{% include fig.html src="proj-4/schematic3D.png" alt="3D view of the board" cap="3D view." %}
+{% include fig.html src="proj-4/layout2D.png" alt="Board layout" cap="Layout, with the high voltage section in red at the top." %}
 </div>

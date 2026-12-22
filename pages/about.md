@@ -2,36 +2,25 @@
 layout: page
 title: About
 permalink: /about
+description: 'Nate Haris is a junior in Electrical and Computer Engineering at Cornell, working on analog ICs, FPGAs, PCBs, and race car electronics.'
 ---
 
-<style>
-@media (max-width: 1000px) {
-  .about-img {
-    position: static !important;
-    display: block;
-    margin: 20px auto;
-  }
-  .about-text {
-    max-width: 100% !important;
-  }
-}
-</style>
+# About Me
 
-<div style="position: relative; min-height: 220px;">
-
-  <h4 style="font-weight: 700; margin-bottom: 0.5em;">About Me</h4>
-
-  <img src="/assets/better_headshot.jpg" 
-       alt="My Headshot" 
-       style="position: absolute; right: -250px; top: 40px; width: 250px; height: 250px; border-radius: 50%; object-fit: cover;">
-
-  <p style="max-width: 90%; line-height: 1.6;">
-    Hello! My name is Nate, and I am a sophomore studying Electrical and Computer Engineering at Cornell University.
-    I am interested in hardware design, computer systems architecture, and working with embedded systems in general.
-    I am a member of the <a href="https://cornellracing.org/">Cornell Racing</a> Project Team, where I design, test, and implement custom PCBs, including coding their peripherals.
-    I am proficient in Altium, Verilog, Assembly (RSC-V), C/C++, Python, and Java.
-    In my free time, I play club frisbee for Cornell, am an amateur winemaker, and volunteer at a local
-    <a href="https://www.chfd.info/">fire department</a>.
-  </p>
-
+<div class="about">
+<div>
+<p>Hello! My name is Nate, and I am a junior studying Electrical and Computer Engineering at Cornell University, graduating in 2028. I like working on hardware at every level: integrated circuits, digital design on FPGAs, circuit boards, and the wiring that ties it all together.</p>
+<p>I am a member of <a href="https://cornellracing.org/">Cornell Racing</a>, our Formula SAE Electric team. I designed the dashboard for our 2026 car, and I am now responsible for the high voltage harnessing and safety peripherals on the 2027 car. From May to August 2026, I worked as an electrical engineer at Howe &amp; Howe Technologies, designing vehicle wiring harnesses and testing cables, actuators, and battery systems.</p>
 </div>
+<img src="/assets/better_headshot.jpg" alt="Nate Haris">
+</div>
+
+**Hardware:** Altium Designer, Cadence Virtuoso, LTspice, FPGA development (Quartus, Icestudio), board bring-up and bench testing, harness design
+
+**Languages:** Verilog, C/C++, Python, RISC-V assembly, Java, MATLAB
+
+**CAD:** Autodesk Inventor, SolidWorks, AutoCAD
+
+In my free time, I play club frisbee for Cornell, am an amateur winemaker, and volunteer at a local [fire department](https://www.chfd.info/).
+
+I am looking for a **Summer 2027 internship**. You can find [my resume here](/contact), or reach me at [nh428@cornell.edu](mailto:nh428@cornell.edu).

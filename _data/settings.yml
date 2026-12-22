@@ -4,38 +4,80 @@
 menu:
 - {name: 'Projects', url: ''}
 - {name: 'About',    url: 'about'}
-- {name: 'Resume',  url: 'contact'}
+- {name: 'Resume',   url: 'contact'}
 
 #-------------------------------
 # Projects Section
 
+# size: large (two per row) or small (three per row, under "More projects")
+# image: a 2:1 picture in assets/img/thumbs
+# tags: analog-ic, rtl-design, pcb-development, embedded-design, robotics, fsae
+
 projects:
-- {name: 'SLAM LiDAR Mazebot',   url: 'proj-2', image: 'assets/img/projects/proj-2/thumbnail.png', tags: ['robotics', 'embedded-design', 'rtl-design']}
-- {name: 'RISC-V Multi-Core Processor', url: 'proj-3', tags: ['rtl-design']}
-- {name: 'Custom Dashboard PCB', url: 'proj-1', image: 'assets/img/projects/proj-1/thumbnail.png', tags: ['pcb-development', 'embedded-design']}
-- {name: 'FPGA Driven Edge Detection', url: 'proj-6', image: 'assets/img/projects/proj-6/thumbnail.png', tags: ['rtl-design', 'embedded-design', 'robotics']}
-- {name: 'Battery Management System Test PCB',  url: 'proj-4', tags: ['pcb-development']}
-- {name: 'API Endpoint Vulnerability Research',  url: 'proj-5'}
+- name: '3.2 GHz Trapped-Ion Qubit Controller'
+  url: 'quantum-controller'
+  image: 'quantum.jpg'
+  blurb: 'Transistor-level PLL, I/Q modulator, and power amplifier in 45 nm CMOS'
+  size: large
+  tags: ['analog-ic']
+- name: 'FPGA Bird Tracker'
+  url: 'proj-6'
+  image: 'fpga.jpg'
+  blurb: 'Live camera motion tracking in Verilog, running on an ECP5 FPGA'
+  size: large
+  tags: ['rtl-design', 'embedded-design', 'robotics']
+- name: 'Self-Driving Robot'
+  url: 'proj-2'
+  image: 'lidar.jpg'
+  blurb: 'Maps a space with LiDAR SLAM and guides a person around obstacles'
+  size: large
+  tags: ['robotics', 'embedded-design']
+- name: 'Analog Amplifier IC Design'
+  url: 'analog-labs'
+  image: 'labs.jpg'
+  blurb: 'Three amplifiers in 45 nm CMOS, including a 102 dB op-amp, two through layout'
+  size: large
+  tags: ['analog-ic']
+- name: 'Race Car Dashboard PCB'
+  url: 'proj-1'
+  image: 'dash.jpg'
+  blurb: 'Custom board and firmware for the driver display on our FSAE car'
+  size: large
+  tags: ['pcb-development', 'embedded-design', 'fsae']
+- name: 'RISC-V Multi-Core Processor'
+  url: 'proj-3'
+  image: 'riscv.jpg'
+  blurb: 'Four pipelined cores in Verilog with caches, branch prediction, and a ring network'
+  size: large
+  tags: ['rtl-design']
+- name: 'FSAE High Voltage Harnessing'
+  url: 'hv-peripherals'
+  image: 'hv.jpg'
+  blurb: 'HV cabling, control panel, and safety lights for a 4-motor electric race car'
+  size: small
+  tags: ['fsae']
+- name: 'API Vulnerability Research'
+  url: 'proj-5'
+  image: 'api.jpg'
+  blurb: 'First-author paper on automatically finding broken access control in Android apps'
+  size: small
+  tags: ['software']
+- name: 'Battery Management Test PCB'
+  url: 'proj-4'
+  image: 'bms.jpg'
+  blurb: 'High voltage test board for verifying pack voltage readings'
+  size: small
+  tags: ['pcb-development', 'fsae']
 
 #-------------------------------
 # Contact Section
 
 social:
-- {icon: 'github',    link: 'https://github.com/nh428'}
-- {icon: 'linkedin',  link: 'https://www.linkedin.com/in/nateharis/'}
-- {icon: 'envelope',  link: 'mailto:mailto:nh428@cornell.edu'}
+- {icon: 'github',   label: 'GitHub',   link: 'https://github.com/nh428'}
+- {icon: 'linkedin', label: 'LinkedIn', link: 'https://www.linkedin.com/in/nateharis/'}
+- {icon: 'envelope', label: 'Email',    link: 'mailto:nh428@cornell.edu'}
 
 # social network icons available: 'twitter' / 'facebook' / 'github' / 'pinterest' 'google-plus' / 'linkedin' / 'youtube' / 'instagram' / 'dribbble' / 'behance' / 'soundcloud' / 'vine'
-
-#-------------------------------
-# SEO Section
-
-# NOTE: Providing SEO information will make this website more searchable on the internet.
-
-seo:
-  description: 'Personal portfolio powered by Jekyll and GitHub Pages '
-  rel-author: 'https://plus.google.com/u/0/#'
-  rel-publisher: 'https://plus.google.com/u/0/#'
 
 #-------------------------------
 # Google Analytics Section
@@ -47,11 +89,3 @@ seo:
 
 # If you are not using Google Analytics, please change 'google-ID' to an empty string
 google-analytics-ua: 'G-9PFLJ9YXVC'
-
-#-------------------------------
-# Disqus Section
-
-# Change to true for Disqus comments
-disqus:
-  comments: false
-  disqus_shortname: ''
