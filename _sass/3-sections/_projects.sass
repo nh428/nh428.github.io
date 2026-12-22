@@ -50,7 +50,7 @@
     outline: none
     box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.18)
 
-// Main projects: original layout, two large pictures per row
+// Main projects: original layout, two large pictures per row, slightly taller
 .project-container
   max-width: 1260px
   margin: 0px auto 0px
@@ -65,7 +65,7 @@
     cursor: pointer
     display: block
     width: 600px
-    height: 300px
+    height: 360px
     margin: 0px
     position: relative
     overflow: hidden
@@ -90,11 +90,12 @@
     .project-overlay
       +position(absolute, 100% 0px null 0px)
       height: 100%
-      background: fade-out(#333, 0.5)
+      background: fade-out(#333, 0.25)
       text-align: center
       +display(flex)
+      +flex-direction(column)
       +align-items(center)
-      +justify-content(space-around)
+      +justify-content(center)
 
       strong
         display: block
@@ -104,6 +105,13 @@
         font:
           size: 18px
           weight: 300
+
+      .project-blurb
+        max-width: 420px
+        padding: 0 20px 10px
+        color: white
+        font-size: 15px
+        line-height: 1.45
 
     &:hover .project-overlay
       +position(absolute, 0px 0px null 0px)
@@ -115,7 +123,7 @@
     .project-unit
       width: 100%
       height: auto
-      aspect-ratio: 2 / 1
+      aspect-ratio: 5 / 3
 
 // "More projects": smaller tiles inside the narrow column
 .project-more
@@ -205,6 +213,9 @@
     strong
       padding: 9px 12px
 
+    .project-blurb
+      display: none
+
   .more-unit .more-overlay
     top: auto
     padding: 10px 12px
@@ -248,4 +259,4 @@
 
     .project-unit
       width: 80vw
-      height: 40vw
+      height: 48vw

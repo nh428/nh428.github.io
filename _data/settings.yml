@@ -10,7 +10,7 @@ menu:
 # Projects Section
 
 # size: large (main projects) or small (listed under "More projects")
-# image: a picture in assets/img/thumbs, 1200 x 600 for large and 1000 x 900 for small
+# image: a picture in assets/img/thumbs, 1200 x 720 for large and 1000 x 900 for small
 # tags: analog-ic, rtl-design, pcb-development, embedded-design, robotics, fsae
 
 projects:
