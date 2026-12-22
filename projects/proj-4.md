@@ -12,6 +12,6 @@ I designed and built a test board for the battery management system (BMS) on ARG
 The board has a high voltage section that handles over 120 V, separated from a low voltage section fed through voltage dividers. I designed it, assembled it, brought it up, and ran the tests with it. This was my first project in Altium Designer. I went on to use it for [the dashboard on the next car, ARG26](/projects/proj-1).
 
 <div class="fig-row">
-{% include fig.html src="proj-4/schematic3D.png" alt="3D view of the board" cap="3D view." %}
-{% include fig.html src="proj-4/layout2D.png" alt="Board layout" cap="Layout, with the high voltage section in red at the top." %}
+{% include fig.html src="proj-4/schematic3D.webp" alt="3D view of the board" cap="3D view." %}
+{% include fig.html src="proj-4/layout2D.webp" alt="Board layout" cap="Layout, with the high voltage section in red at the top." %}
 </div>

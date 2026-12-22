@@ -25,8 +25,8 @@ We used a PMOS-input folded cascode first stage, which gets a lot of gain from o
 
 It also reached 101.9 dB of common-mode rejection and 100.3 dB of supply rejection.
 
-{% include fig.html src="analog-labs/lab4_schematic.png" alt="Folded cascode op-amp schematic with operating points" cap="Folded cascode op-amp with DC operating points." %}
-{% include fig.html src="analog-labs/lab4_bode.png" alt="Open-loop gain and phase of the op-amp" cap="Open-loop gain and phase. The marker is the unity-gain crossing at 25.9 MHz." %}
+{% include fig.html src="analog-labs/lab4_schematic.webp" alt="Folded cascode op-amp schematic with operating points" cap="Folded cascode op-amp with DC operating points." %}
+{% include fig.html src="analog-labs/lab4_bode.webp" alt="Open-loop gain and phase of the op-amp" cap="Open-loop gain and phase. The marker is the unity-gain crossing at 25.9 MHz." %}
 
 Every spec was met, but bandwidth and phase margin only barely. Those two trade against each other through the compensation capacitor, and we could see the thin margin when we pushed it: doubling the load to 2 pF gave 29% undershoot on a step. We used less than a tenth of the power budget, so if I did it again I would spend some of it on a stronger output stage to push the second pole out and improve both.
 
@@ -45,13 +45,13 @@ Most of the interferer is common to both inputs, so we split the problem in two:
 | Layout area | as small as possible | 56.6 × 27.6 µm |
 
 <div class="fig-row">
-{% include fig.html src="analog-labs/lab3_schematic.png" alt="Two-stage differential amplifier schematic" cap="Two differential stages with resistive common-mode feedback." %}
-{% include fig.html src="analog-labs/lab3_gain.png" alt="Amplifier gain versus frequency" cap="Gain to each output for a differential input: 34.5 dB at 1 MHz, then rolling off before the interferer band." %}
+{% include fig.html src="analog-labs/lab3_schematic.webp" alt="Two-stage differential amplifier schematic" cap="Two differential stages with resistive common-mode feedback." %}
+{% include fig.html src="analog-labs/lab3_gain.webp" alt="Amplifier gain versus frequency" cap="Gain to each output for a differential input: 34.5 dB at 1 MHz, then rolling off before the interferer band." %}
 </div>
 
 We took this one all the way through layout, and it passed both DRC (design rule check) and LVS (layout versus schematic). The capacitors ended up filling nearly the whole footprint, with the transistors and resistors packed into the middle.
 
-{% include fig.html src="analog-labs/lab3_layout.png" alt="Finished chip layout with a micron ruler" cap="Final layout, with rulers in microns." w="560" %}
+{% include fig.html src="analog-labs/lab3_layout.webp" alt="Finished chip layout with a micron ruler" cap="Final layout, with rulers in microns." w="560" %}
 
 #### Wideband Amplifier
 I did this one on my own, from single transistors through to a finished layout. I started by sweeping an NMOS and a PMOS to extract threshold voltage, transconductance, output resistance, and parasitic capacitances, then used what I learned to design an amplifier. It has to drive a 50 Ω load from a 500 Ω source, with at least 12 dB of gain and 3 GHz of bandwidth, on under 2 V.
@@ -66,8 +66,8 @@ I began with a common-source amplifier, but couldn't get it to meet gain and ban
 | Layout area | | | 42 × 35 µm |
 
 <div class="fig-row">
-{% include fig.html src="analog-labs/lab2_schematic.png" alt="Two-stage complementary amplifier schematic" cap="Two complementary stages with resistive feedback." %}
-{% include fig.html src="analog-labs/lab2_active.png" alt="Layout of the fingered transistors" cap="Layout of the active area, with fingered transistors." %}
+{% include fig.html src="analog-labs/lab2_schematic.webp" alt="Two-stage complementary amplifier schematic" cap="Two complementary stages with resistive feedback." %}
+{% include fig.html src="analog-labs/lab2_active.webp" alt="Layout of the fingered transistors" cap="Layout of the active area, with fingered transistors." %}
 </div>
 
 The schematic met every spec, but the parasitics from layout cut the bandwidth by more than half. I got some of it back by using more transistor fingers and changing the feedback resistor and bias, going from 1.15 GHz to 1.5 GHz, but not enough to reach 3 GHz. That taught me to leave much more bandwidth margin before starting layout.

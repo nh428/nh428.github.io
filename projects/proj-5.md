@@ -15,4 +15,4 @@ After running it on a wide range of Android apps, we found that easily exploitab
 
 Read the full paper: [Finding Vulnerabilities in Mobile Application APIs: A Modular Programmatic Approach](https://arxiv.org/abs/2310.14137).
 
-{% include fig.html src="proj-5/arxiv.png" alt="The paper's page on arXiv" %}
+{% include fig.html src="proj-5/arxiv.webp" alt="The paper's page on arXiv" %}

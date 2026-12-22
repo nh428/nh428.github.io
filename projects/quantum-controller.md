@@ -12,7 +12,7 @@ Some quantum computers store each qubit in the energy levels of a single trapped
 
 Our goal was to design that controller at the transistor level in a 45 nm CMOS process. It takes in a 100 MHz crystal reference and should put out 10 dBm (10 mW) into a 50 Ω line.
 
-{% include fig.html src="quantum-controller/architecture.png" alt="Block diagram of the controller: crystal, PLL and VCO, VGA, summer, buffer, PA, balun, SMA, trapped ion" cap="System architecture. Dashed blocks are off chip." %}
+{% include fig.html src="quantum-controller/architecture.webp" alt="Block diagram of the controller: crystal, PLL and VCO, VGA, summer, buffer, PA, balun, SMA, trapped ion" cap="System architecture. Dashed blocks are off chip." %}
 
 #### Solution
 The design has two halves. The first is a frequency synthesizer: a phase-locked loop (PLL) locks a 6.4 GHz oscillator to the 100 MHz crystal, then divides it by two to make a pair of 3.2 GHz signals that are 90° apart, called I and Q. The second is the drive chain: two variable gain amplifiers scale I and Q separately, a summer adds them, and a buffer and power amplifier (PA) drive the result into the 50 Ω line. Any phase and amplitude can be made by picking the right mix of I and Q.
@@ -30,7 +30,7 @@ The design has two halves. The first is a frequency synthesizer: a phase-locked 
 
 All results are from schematic-level simulation in Cadence using the full process design kit (PDK) device models. The synthesizer and the drive chain were verified separately, with each one loaded by a model of the other.
 
-{% include fig.html src="quantum-controller/chain.png" alt="Cadence schematic of the drive chain" cap="Drive chain testbench: I and Q amplifiers, summer, buffer, and PA driving a 50 Ω load." %}
+{% include fig.html src="quantum-controller/chain.webp" alt="Cadence schematic of the drive chain" cap="Drive chain testbench: I and Q amplifiers, summer, buffer, and PA driving a 50 Ω load." %}
 
 #### Technicals
 
@@ -44,10 +44,10 @@ The catch is that everything connected to that node changes its resonance, inclu
 - Resistors in parallel with the inductors limit how sharp the resonance is, so a small tuning error doesn't cost much gain.
 
 <div class="fig-row">
-{% include fig.html src="quantum-controller/vga.png" alt="Gilbert cell variable gain amplifier schematic" cap="Gilbert cell variable gain amplifier." %}
-{% include fig.html src="quantum-controller/capbank.png" alt="Shared LC load with a 4-bit switched capacitor bank" cap="Shared LC load and 4-bit capacitor bank." %}
+{% include fig.html src="quantum-controller/vga.webp" alt="Gilbert cell variable gain amplifier schematic" cap="Gilbert cell variable gain amplifier." %}
+{% include fig.html src="quantum-controller/capbank.webp" alt="Shared LC load with a 4-bit switched capacitor bank" cap="Shared LC load and 4-bit capacitor bank." %}
 </div>
-{% include fig.html src="quantum-controller/phase_sweep.png" alt="Output phase versus frequency for ten I/Q settings" cap="Output phase for ten I/Q settings, spaced around the full circle at 3.2 GHz." %}
+{% include fig.html src="quantum-controller/phase_sweep.webp" alt="Output phase versus frequency for ten I/Q settings" cap="Output phase for ten I/Q settings, spaced around the full circle at 3.2 GHz." %}
 
 ##### Buffer and Power Amplifier
 The PA is a differential cascode with an LC balun that combines both sides into a single 50 Ω output. A series LC trap shorts out the second harmonic at 6.4 GHz while leaving the 3.2 GHz carrier alone.
@@ -57,8 +57,8 @@ Before tuning any of it, we characterized three of the PDK's spiral inductors at
 The buffer exists because the PA's input would otherwise load down the summer and detune it. It costs 5.5 dB of signal and 47 mW, but it lets each stage be tuned without disturbing the one before it. We chose to spend power on hitting the output level and match, so efficiency is low: the buffer and PA draw 117.6 mW together, for a power-added efficiency of about 8.5%.
 
 <div class="fig-row">
-{% include fig.html src="quantum-controller/pa.png" alt="Cascode power amplifier with LC balun schematic" cap="Cascode PA, LC balun, and second harmonic trap." %}
-{% include fig.html src="quantum-controller/pa_match.png" alt="PA output reflection versus frequency with a sharp null at 3.2 GHz" cap="Output reflection, with the null placed at the carrier." %}
+{% include fig.html src="quantum-controller/pa.webp" alt="Cascode power amplifier with LC balun schematic" cap="Cascode PA, LC balun, and second harmonic trap." %}
+{% include fig.html src="quantum-controller/pa_match.webp" alt="PA output reflection versus frequency with a sharp null at 3.2 GHz" cap="Output reflection, with the null placed at the carrier." %}
 </div>
 
 ##### LC Oscillator and Phase-Locked Loop
@@ -67,8 +67,8 @@ The 6.4 GHz tone comes from an inductor and capacitor resonating together, with 
 The PLL is a type-II, integer-N charge-pump design that multiplies the reference by 64. The divide-by-two that creates I and Q uses latches on opposite clock edges, so the 90° spacing comes from the structure itself. The charge pump uses a scaled-down replica and an op-amp to keep its up and down currents matched to within 0.74%, since any mismatch shows up as spurs on the output.
 
 <div class="fig-row">
-{% include fig.html src="quantum-controller/vco.png" alt="LC VCO schematic" cap="Differential LC oscillator with output followers." %}
-{% include fig.html src="quantum-controller/vco_wave.png" alt="VCO differential output waveform" cap="Steady-state 6.4 GHz differential output." %}
+{% include fig.html src="quantum-controller/vco.webp" alt="LC VCO schematic" cap="Differential LC oscillator with output followers." %}
+{% include fig.html src="quantum-controller/vco_wave.webp" alt="VCO differential output waveform" cap="Steady-state 6.4 GHz differential output." %}
 </div>
 
 #### Integrating the Oscillator and PLL
@@ -82,8 +82,8 @@ Putting the oscillator and the PLL together was where a lot of the real debuggin
 
 **The real loop behaved differently.** With the transistor-level oscillator in place, the loop still locked, but at a control voltage of 0.37 V instead of 0.50 V, and with more ringing. That points to the real oscillator having a higher tuning gain than our model, which makes the loop faster but less damped. It also leaks about 4 mV of ripple back onto the control voltage through the tuning capacitors. Even so, it settles within 0.2% of 3.2 GHz in about 0.6 µs, and the reference spur stays at −99.9 dBc.
 
-{% include fig.html src="quantum-controller/pll_lock.png" alt="PLL lock transient: output frequency and control voltage versus time" cap="Locking from startup with the transistor-level oscillator." %}
-{% include fig.html src="quantum-controller/iq_lock.png" alt="Reference and divider aligned at lock, and I and Q waveforms at 3.2 GHz" cap="At lock, the divided output lines up with the reference, and Q trails I by a quarter period." %}
+{% include fig.html src="quantum-controller/pll_lock.webp" alt="PLL lock transient: output frequency and control voltage versus time" cap="Locking from startup with the transistor-level oscillator." %}
+{% include fig.html src="quantum-controller/iq_lock.webp" alt="Reference and divider aligned at lock, and I and Q waveforms at 3.2 GHz" cap="At lock, the divided output lines up with the reference, and Q trails I by a quarter period." %}
 
 #### What I took away
 Almost every problem in this project lived at a boundary: ideal parts versus real ones, or one block versus the block it was driving. The PA alone gets within 0.02 dB of the target, and the full chain gives up another 0.87 dB once everything is loading everything else. Co-designing the interfaces mattered as much as the blocks themselves.

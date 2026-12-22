@@ -12,7 +12,7 @@ description: 'Nate Haris is a junior in Electrical and Computer Engineering at C
 <p>Hello! My name is Nate, and I am a junior studying Electrical and Computer Engineering at Cornell University, graduating in 2028. I like working on hardware at every level: integrated circuits, digital design on FPGAs, circuit boards, and the wiring that ties it all together.</p>
 <p>I am a member of <a href="https://cornellracing.org/">Cornell Racing</a>, our Formula SAE Electric team. I designed the dashboard for our 2026 car, and I am now responsible for the high voltage harnessing and safety peripherals on the 2027 car. From May to August 2026, I worked as an electrical engineer at Howe &amp; Howe Technologies, designing vehicle wiring harnesses and testing cables, actuators, and battery systems.</p>
 </div>
-<img src="/assets/better_headshot.jpg" alt="Nate Haris">
+<img src="/assets/better_headshot.jpg" alt="Nate Haris" width="220" height="220">
 </div>
 
 **Hardware:** Altium Designer, Cadence Virtuoso, LTspice, FPGA development (Quartus, Icestudio), board bring-up and bench testing, harness design

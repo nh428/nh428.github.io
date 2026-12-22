@@ -2,7 +2,7 @@
   <div class="home-intro-text">
     <p>
       Hi, I'm Nate, an Electrical and Computer Engineering student at Cornell. I design hardware, from transistors in Cadence to
-      Verilog on FPGAs to the high voltage wiring on a race car. Click any of my projects to learn more about what I do.
+      Verilog on FPGAs to the high voltage wiring on a race car.
     </p>
     <p class="home-intro-status">
       Looking for a <strong>Summer 2027 internship</strong>. Here is <a href="{{ site.github.url }}/contact">my resume</a>,
@@ -10,9 +10,7 @@
     </p>
   </div>
 
-  <div class="project-filter">
-    <span class="project-filter-label">Filters:</span>
-
+  <div class="project-filter" role="group" aria-label="Filter projects">
     <button class="project-filter-btn active" data-filter="all">All</button>
     <button class="project-filter-btn" data-filter="analog-ic">Analog IC Design</button>
     <button class="project-filter-btn" data-filter="rtl-design">RTL Design</button>
@@ -29,7 +27,7 @@
     {% for project in site.data.settings.projects %}
       {% if project.size == size %}
       <a class="project-unit" href="{{ site.github.url }}/projects/{{ project.url }}" data-tags="{{ project.tags | join: ' ' }}">
-        <span class="project-image" style="background-image: url('{{ site.github.url }}/assets/img/thumbs/{{ project.image }}')"></span>
+        <img class="project-image" src="{{ site.github.url }}/assets/img/thumbs/{{ project.image }}" alt="" width="1200" height="600">
         <span class="project-caption">
           <strong>{{ project.name }} <i class="fa fa-arrow-right" aria-hidden="true"></i></strong>
           <span>{{ project.blurb }}</span>

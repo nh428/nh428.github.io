@@ -11,7 +11,7 @@ After building the [dashboard for ARG26](/projects/proj-1), I moved to the high 
 
 A fault here could seriously hurt the driver, so this part is all about reliability: it has to work first try, every time. Most of the job was turning a long list of rules, datasheets, and other people's parts into one system that fits together.
 
-{% include fig.html src="hv-peripherals/hv_harness.jpg" alt="CAD of the high voltage harness running from the inverter enclosure and battery pack" cap="HV harness, from the battery pack and inverter enclosure out to the four wheels." %}
+{% include fig.html src="hv-peripherals/hv_harness.webp" alt="CAD of the high voltage harness running from the inverter enclosure and battery pack" cap="HV harness, from the battery pack and inverter enclosure out to the four wheels." %}
 
 #### Cables and Connectors
 - **Sizing for heat, not just current.** The motor manufacturer recommends 2.5 mm² phase cable. After checking the temperature derating curves, we found it would run hotter than 60 °C at our 30 A average. That cable runs by the driver's legs, so we stepped up to 4 mm² from the inverters to the front of the car. It drops back to 2.5 mm² at an intermediate connector, since that is all the motor hubs have room for. That connector also lets us take the front hubs off quickly.
@@ -20,8 +20,8 @@ A fault here could seriously hurt the driver, so this part is all about reliabil
 - **Routing for a moving car.** Cables to the wheels have to survive full suspension travel and steering. I modeled the harness with the hubs at their extreme positions, checked every bend against the datasheet minimum radius, and pulled the final cable lengths from that worst case.
 
 <div class="fig-row">
-{% include fig.html src="hv-peripherals/bend_radius_front.jpg" alt="Bend radius check on cable to motor hub, seen from the front" %}
-{% include fig.html src="hv-peripherals/bend_radius_wheel.jpg" alt="Bend radius check on cable to motor hub, seen from the wheel side" %}
+{% include fig.html src="hv-peripherals/bend_radius_front.webp" alt="Bend radius check on cable to motor hub, seen from the front" %}
+{% include fig.html src="hv-peripherals/bend_radius_wheel.webp" alt="Bend radius check on cable to motor hub, seen from the wheel side" %}
 </div>
 <p class="fig-note">Checking phase cable bends at maximum hub travel. The sketched circles are the minimum bend radius.</p>
 
@@ -34,8 +34,8 @@ The control panel has the master switches for the high and low voltage systems a
 - Added the two new measuring points required by the 2027 rules
 
 <div class="fig-row">
-{% include fig.html src="hv-peripherals/arg27_panel.jpg" alt="CAD of the ARG27 control panel" cap="ARG27 control panel." %}
-{% include fig.html src="hv-peripherals/panel_harness.jpg" alt="CAD of the control panel harness" cap="Harness and separation enclosure behind the panel." %}
+{% include fig.html src="hv-peripherals/arg27_panel.webp" alt="CAD of the ARG27 control panel" cap="ARG27 control panel." %}
+{% include fig.html src="hv-peripherals/panel_harness.webp" alt="CAD of the control panel harness" cap="Harness and separation enclosure behind the panel." %}
 </div>
 
 #### Safety Lights
@@ -44,8 +44,8 @@ Two sets of lights at the top of the roll hoop show the state of the car: amber 
 Inspectors have to be able to see the lights over the rear wing from 2 meters up, so I mocked up that test in CAD. The current design clears the wing by about 9 inches.
 
 <div class="fig-row">
-{% include fig.html src="hv-peripherals/lights_mounted.jpg" alt="CAD of lights mounted on the roll hoop" cap="Lights mounted under the roll hoop." %}
-{% include fig.html src="hv-peripherals/lights_bracket.jpg" alt="CAD of the 3D printed light bracket" cap="The printed bracket." %}
+{% include fig.html src="hv-peripherals/lights_mounted.webp" alt="CAD of lights mounted on the roll hoop" cap="Lights mounted under the roll hoop." %}
+{% include fig.html src="hv-peripherals/lights_bracket.webp" alt="CAD of the 3D printed light bracket" cap="The printed bracket." %}
 </div>
 
 #### Status

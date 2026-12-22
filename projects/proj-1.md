@@ -12,8 +12,8 @@ I designed, built, and programmed the dashboard for ARG26, the electric race car
 I took it from a blank page to competition, including the part selection, schematic, layout, soldering, testing, firmware, and integration. The car went on to place 9th at FSAE 2026 with the dash on board.
 
 <div class="fig-row">
-{% include fig.html src="proj-1/SZ679642.JPG" alt="ARG26 race car on track" cap="ARG26 on track." %}
-{% include fig.html src="proj-1/image.png" alt="Dashboard showing the tractive system active at 493 volts" cap="The dash running, with the tractive system active." %}
+{% include fig.html src="proj-1/SZ679642.webp" alt="ARG26 race car on track" cap="ARG26 on track." %}
+{% include fig.html src="proj-1/image.webp" alt="Dashboard showing the tractive system active at 493 volts" cap="The dash running, with the tractive system active." %}
 </div>
 
 #### Build log
@@ -22,13 +22,13 @@ I took it from a blank page to competition, including the part selection, schema
 
 **2/28/26:** Mounted the dashboard on the race car, reading internal states correctly!
 
-{% include fig.html src="proj-1/dashoncar.JPG" alt="Dashboard mounted in the car" w="450" %}
+{% include fig.html src="proj-1/dashoncar.webp" alt="Dashboard mounted in the car" w="450" %}
 
 **1/20/26:** Designed multiple custom screens for different debugging modes, communicating data from the car's internal systems. Tested physical integration with the chassis and set up driver input.
 
 <div class="fig-row">
-{% include fig.html src="proj-1/DebugV2.jpeg" alt="Dashboard running a debug screen on the bench" %}
-{% include fig.html src="proj-1/DebugFin.png" alt="Dashboard screen in the editor" %}
+{% include fig.html src="proj-1/DebugV2.webp" alt="Dashboard running a debug screen on the bench" %}
+{% include fig.html src="proj-1/DebugFin.webp" alt="Dashboard screen in the editor" %}
 </div>
 
 **12/8/25:** Added library support by forking FT81xMania's GDSTx repository. This let me use advanced EVE display list commands on my specific hardware.
@@ -36,27 +36,27 @@ I took it from a blank page to competition, including the part selection, schema
 **11/15/25:** Wrote custom low-level code to drive the graphics coprocessor directly, by manipulating registers in its RAM. First graphics on the screen!
 
 <div class="fig-row">
-{% include fig.html src="proj-1/screen.jpg" alt="First graphics on the display" %}
-{% include fig.html src="proj-1/helloworld_code.png" alt="Low-level code driving the screen" %}
+{% include fig.html src="proj-1/screen.webp" alt="First graphics on the display" %}
+{% include fig.html src="proj-1/helloworld_code.webp" alt="Low-level code driving the screen" %}
 </div>
 
 **10/25/25:** Tested the onboard CAN bus. Made a custom harness and successfully sent and received data over CAN.
 
-{% include fig.html src="proj-1/IMG_0583.jpg" alt="CAN bus test setup" w="400" %}
+{% include fig.html src="proj-1/IMG_0583.webp" alt="CAN bus test setup" w="400" %}
 
 **10/24/25:** Continuity tested the entire board, then found and fixed the physical errors (shorted terminals and faulty components).
 
-{% include fig.html src="proj-1/IMG_0584.jpg" alt="Fully assembled board" w="400" %}
+{% include fig.html src="proj-1/IMG_0584.webp" alt="Fully assembled board" w="400" %}
 
 **10/20/25:** Board arrived. Assembled it with a solder oven and hand soldering.
 
-{% include fig.html src="proj-1/IMG_0556.jpeg" alt="Board being prepared for soldering" w="400" %}
+{% include fig.html src="proj-1/IMG_0556.webp" alt="Board being prepared for soldering" w="400" %}
 
 **10/4/25:** Revised the board, finalized the layout, and ordered it.
 
 <div class="fig-row">
-{% include fig.html src="proj-1/schematic3D.png" alt="3D view of the board" cap="3D view." %}
-{% include fig.html src="proj-1/schematic2D.png" alt="Board layout" cap="Layout." %}
+{% include fig.html src="proj-1/schematic3D.webp" alt="3D view of the board" cap="3D view." %}
+{% include fig.html src="proj-1/schematic2D.webp" alt="Board layout" cap="Layout." %}
 </div>
 
 **9/29/25:** Finished the [Preliminary Design Report](https://docs.google.com/document/d/1wmj2EkKXVpfNvsFNHgp13AmDA0lCqhSfUNw64zUEh54/edit?usp=sharing) and got feedback from professors.

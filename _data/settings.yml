@@ -9,7 +9,7 @@ menu:
 #-------------------------------
 # Projects Section
 
-# size: large (two per row) or small (three per row, under "More projects")
+# size: large (main projects) or small (listed under "More projects")
 # image: a 2:1 picture in assets/img/thumbs
 # tags: analog-ic, rtl-design, pcb-development, embedded-design, robotics, fsae
 

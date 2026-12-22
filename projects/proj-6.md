@@ -23,7 +23,7 @@ Upload these to assets/img/projects/proj-6/ with exactly these names. Each one s
 {% include fig-when-uploaded.html src="proj-6/tracker_closeup.jpg" alt="Round screen showing the motion mask and crosshair" cap="Live motion mask, with the crosshair on the target." %}
 </div>
 
-{% include fig.html src="proj-6/tracker_sim.png" alt="Two synthetic frames of a bird flying past a tree, and the tracker's output showing only the bird's motion with a magenta crosshair" cap="Simulation of the tracker's Verilog with two test frames. The sky, hills, and tree cancel out, and the crosshair lands on the motion." %}
+{% include fig.html src="proj-6/tracker_sim.webp" alt="Two synthetic frames of a bird flying past a tree, and the tracker's output showing only the bird's motion with a magenta crosshair" cap="Simulation of the tracker's Verilog with two test frames. The sky, hills, and tree cancel out, and the crosshair lands on the motion." %}
 
 #### How it works
 My first plan was to find birds with Sobel edge detection, building on [Angelo Jacobo's project](https://github.com/AngeloJacobo/FPGA_RealTime_and_Static_Sobel_Edge_Detection). The trouble with edges is that everything has them: trees, rooftops, and clouds all light up along with the bird. What makes a bird stand out is that it moves, so I switched to comparing each frame to the one before it.
@@ -65,13 +65,13 @@ The design counts pixels and lines as they arrive. If the camera glitches and se
 **7/7/26:** Powered the screen and wrote to it over SPI and an RGB interface. Created an FSM in Icestudio to initialize the screen and send pixels to it.
 
 <div class="fig-row">
-{% include fig.html src="proj-6/IMG_3623.JPG" alt="Round TFT screen showing a color test pattern" cap="First color test pattern." %}
-{% include fig.html src="proj-6/FSM.png" alt="Verilog for the screen control state machine" cap="Part of the screen control FSM." %}
+{% include fig.html src="proj-6/IMG_3623.webp" alt="Round TFT screen showing a color test pattern" cap="First color test pattern." %}
+{% include fig.html src="proj-6/FSM.webp" alt="Verilog for the screen control state machine" cap="Part of the screen control FSM." %}
 </div>
 
 **7/2/26:** Wired the screen.
 
 <div class="fig-row">
-{% include fig.html src="proj-6/IMG_3577.jpeg" alt="TFT screen wired to the FPGA board" %}
-{% include fig.html src="proj-6/IMG_3578.jpeg" alt="Close-up of the TFT screen and breakout wiring" %}
+{% include fig.html src="proj-6/IMG_3577.webp" alt="TFT screen wired to the FPGA board" %}
+{% include fig.html src="proj-6/IMG_3578.webp" alt="Close-up of the TFT screen and breakout wiring" %}
 </div>
