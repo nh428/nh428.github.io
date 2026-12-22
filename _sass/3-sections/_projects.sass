@@ -50,6 +50,74 @@
     outline: none
     box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.18)
 
+// Main projects: original layout, two large pictures per row
+.project-container
+  max-width: 1260px
+  margin: 0px auto 0px
+  padding: 30px
+  display: grid
+  grid-template-columns: repeat(2, 600px)
+  gap: 30px
+  justify-content: center
+
+  .project-unit
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23)
+    cursor: pointer
+    display: block
+    width: 600px
+    height: 300px
+    margin: 0px
+    position: relative
+    overflow: hidden
+    transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease
+    background:
+      position: center center
+      repeat: no-repeat
+      size: cover
+
+    &:hover
+      transform: translateY(-3px)
+      box-shadow: 0 6px 14px rgba(0,0,0,0.20), 0 5px 12px rgba(0,0,0,0.18)
+
+    &.is-dimmed
+      opacity: 0.28
+      filter: grayscale(100%) brightness(0.85)
+
+      &:hover
+        opacity: 0.45
+        filter: grayscale(80%) brightness(0.9)
+
+    .project-overlay
+      +position(absolute, 100% 0px null 0px)
+      height: 100%
+      background: fade-out(#333, 0.5)
+      text-align: center
+      +display(flex)
+      +align-items(center)
+      +justify-content(space-around)
+
+      strong
+        display: block
+        padding: 15px
+        color: white
+        line-height: 1.2
+        font:
+          size: 18px
+          weight: 300
+
+    &:hover .project-overlay
+      +position(absolute, 0px 0px null 0px)
+
+@media (max-width: 1320px)
+  .project-container
+    grid-template-columns: repeat(2, 1fr)
+
+    .project-unit
+      width: 100%
+      height: auto
+      aspect-ratio: 2 / 1
+
+// "More projects": smaller tiles inside the narrow column
 .project-more
   max-width: 750px
   margin: 10px auto 0
@@ -57,24 +125,15 @@
   font-size: 22px
   color: black
 
-.project-container
+.more-container
   max-width: 750px
   margin: 0 auto
-  padding: 30px
+  padding: 20px 30px 30px
   display: grid
-  gap: 30px
-
-.project-container-large
-  grid-template-columns: repeat(2, minmax(0, 1fr))
-
-.project-container-small
   grid-template-columns: repeat(3, minmax(0, 1fr))
   gap: 20px
-  padding-top: 20px
 
-// Picture tile. With a mouse, the picture is clean until you hover, then it
-// turns gray and the name and summary appear in the middle.
-.project-unit
+.more-unit
   display: block
   position: relative
   overflow: hidden
@@ -86,14 +145,14 @@
     opacity: 0.28
     filter: grayscale(100%) brightness(0.85)
 
-  .project-image
+  .more-image
     display: block
     width: 100%
     height: auto
     aspect-ratio: 10 / 9
     object-fit: cover
 
-  .project-overlay
+  .more-overlay
     position: absolute
     top: 0
     right: 0
@@ -102,7 +161,7 @@
     display: flex
     flex-direction: column
     justify-content: center
-    padding: 20px
+    padding: 12px
     text-align: center
     color: white
     background: rgba(40,40,40,0.72)
@@ -110,52 +169,49 @@
     transition: opacity 0.25s ease
 
     strong
-      font-size: 21px
+      font-size: 15px
       line-height: 1.25
       color: white
 
-  .project-blurb
-    margin-top: 8px
-    font-size: 15px
-    line-height: 1.45
-
-.project-container-small .project-overlay
-  padding: 12px
-
-  strong
-    font-size: 15px
-
-.project-container-small .project-blurb
-  margin-top: 5px
-  font-size: 12px
-  line-height: 1.4
+  .more-blurb
+    margin-top: 5px
+    font-size: 12px
+    line-height: 1.4
 
 =lit-tile
   transform: translateY(-3px)
   box-shadow: 0 6px 14px rgba(0,0,0,0.20), 0 5px 12px rgba(0,0,0,0.18)
 
-  .project-overlay
+  .more-overlay
     opacity: 1
 
 @media (hover: hover)
-  .project-unit:hover
+  .more-unit:hover
     +lit-tile
 
-  .project-unit.is-dimmed:hover
+  .more-unit.is-dimmed:hover
     opacity: 0.6
 
-.project-unit:focus-visible
+.more-unit:focus-visible
   +lit-tile
 
-// Phones and tablets can't hover, so the name always shows along the bottom
+// Phones and tablets can't hover, so names always show along the bottom
 @media (hover: none)
-  .project-unit .project-overlay
+  .project-container .project-unit .project-overlay
+    top: auto
+    bottom: 0
+    height: auto
+
+    strong
+      padding: 9px 12px
+
+  .more-unit .more-overlay
     top: auto
     padding: 10px 12px
     text-align: left
     opacity: 1
 
-  .project-unit .project-blurb
+  .more-unit .more-blurb
     display: none
 
 @media (max-width: 768px)
@@ -180,16 +236,16 @@
   .project-more
     padding: 0 10px
 
-  .project-container
+  .more-container
+    grid-template-columns: repeat(2, minmax(0, 1fr))
     padding: 16px 10px 26px
     gap: 14px
 
-  .project-container-large
-    gap: 20px
+  .project-container
+    max-width: 80vw
+    grid-template-columns: 1fr
+    padding: 30px 0px
 
-@media (max-width: 600px)
-  .project-container-large
-    grid-template-columns: minmax(0, 1fr)
-
-  .project-container-small
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+    .project-unit
+      width: 80vw
+      height: 40vw

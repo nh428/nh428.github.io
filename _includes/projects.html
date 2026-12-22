@@ -20,29 +20,40 @@
     <button class="project-filter-btn" data-filter="fsae">Formula SAE</button>
   </div>
 
-  {% assign sizes = "large,small" | split: "," %}
-  {% for size in sizes %}
-  {% if size == "small" %}<h2 class="project-more">More projects</h2>{% endif %}
-  <div class="project-container project-container-{{ size }}">
-    {% for project in site.data.settings.projects %}
-      {% if project.size == size %}
-      <a class="project-unit" href="{{ site.github.url }}/projects/{{ project.url }}" data-tags="{{ project.tags | join: ' ' }}">
-        <img class="project-image" src="{{ site.github.url }}/assets/img/thumbs/{{ project.image }}" alt="" width="1000" height="900">
-        <span class="project-overlay">
+  <div class="project-container">
+    {% for project in site.data.settings.projects %}{% if project.size == "large" %}
+      <a href="{{ site.github.url }}/projects/{{ project.url }}">
+        <div
+          class="project-unit"
+          data-tags="{{ project.tags | join: ' ' }}"
+          style="background-image: url('{{ site.github.url }}/assets/img/thumbs/{{ project.image }}')">
+
+          <div class="project-overlay">
+            <strong>{{ project.name }} <i class="fa fa-arrow-right" aria-hidden="true"></i></strong>
+          </div>
+        </div>
+      </a>
+    {% endif %}{% endfor %}
+  </div>
+
+  <h2 class="project-more">More projects</h2>
+  <div class="more-container">
+    {% for project in site.data.settings.projects %}{% if project.size == "small" %}
+      <a class="more-unit" href="{{ site.github.url }}/projects/{{ project.url }}" data-tags="{{ project.tags | join: ' ' }}">
+        <img class="more-image" src="{{ site.github.url }}/assets/img/thumbs/{{ project.image }}" alt="" width="1000" height="900">
+        <span class="more-overlay">
           <strong>{{ project.name }}</strong>
-          <span class="project-blurb">{{ project.blurb }}</span>
+          <span class="more-blurb">{{ project.blurb }}</span>
         </span>
       </a>
-      {% endif %}
-    {% endfor %}
+    {% endif %}{% endfor %}
   </div>
-  {% endfor %}
 </section>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     const buttons = document.querySelectorAll(".project-filter-btn");
-    const projects = document.querySelectorAll(".project-unit");
+    const projects = document.querySelectorAll(".project-unit, .more-unit");
 
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
