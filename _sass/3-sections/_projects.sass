@@ -51,14 +51,20 @@
     box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.18)
 
 // The name sits in a see-through gray bar along the bottom of the picture. On
-// hover the bar grows, which slides the name up and uncovers the summary.
+// hover the gray rises to cover the whole picture, carrying the name up to the
+// middle with the summary under it.
 =title-bar
   position: absolute
   right: 0
   bottom: 0
   left: 0
+  display: flex
+  flex-direction: column
+  justify-content: center
+  min-height: 20%
   text-align: center
   background: rgba(51,51,51,0.75)
+  transition: min-height 0.4s ease
 
   strong
     display: block
@@ -66,7 +72,7 @@
   .blurb-slide
     display: grid
     grid-template-rows: 0fr
-    transition: grid-template-rows 0.35s ease
+    transition: grid-template-rows 0.4s ease
 
   .blurb-clip
     display: block
@@ -215,6 +221,9 @@
   .project-unit:hover .blurb-slide, .more-unit:hover .blurb-slide
     +blurb-open
 
+  .project-unit:hover .project-overlay, .more-unit:hover .more-overlay
+    min-height: 100%
+
 // Same effect when moving through the page with the Tab key
 .more-unit:focus-visible
   +lit-tile
@@ -222,8 +231,11 @@
 a:focus-visible .blurb-slide
   +blurb-open
 
+a:focus-visible .project-overlay, a:focus-visible .more-overlay
+  min-height: 100%
+
 @media (prefers-reduced-motion: reduce)
-  .blurb-slide, .blurb-slide .project-blurb, .blurb-slide .more-blurb
+  .project-overlay, .more-overlay, .blurb-slide, .blurb-slide .project-blurb, .blurb-slide .more-blurb
     transition: none !important
 
 @media (max-width: 768px)
