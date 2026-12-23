@@ -30,7 +30,7 @@
 
           <div class="project-overlay">
             <strong>{{ project.name }} <i class="fa fa-arrow-right" aria-hidden="true"></i></strong>
-            <span class="project-blurb">{{ project.blurb }}</span>
+            <span class="blurb-slide"><span class="blurb-clip"><span class="project-blurb">{{ project.blurb }}</span></span></span>
           </div>
         </div>
       </a>
@@ -44,7 +44,7 @@
         <img class="more-image" src="{{ site.github.url }}/assets/img/thumbs/{{ project.image }}" alt="" width="1000" height="900">
         <span class="more-overlay">
           <strong>{{ project.name }}</strong>
-          <span class="more-blurb">{{ project.blurb }}</span>
+          <span class="blurb-slide"><span class="blurb-clip"><span class="more-blurb">{{ project.blurb }}</span></span></span>
         </span>
       </a>
     {% endif %}{% endfor %}

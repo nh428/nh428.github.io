@@ -50,6 +50,40 @@
     outline: none
     box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.18)
 
+// The name sits in a see-through gray bar along the bottom of the picture. On
+// hover the bar grows, which slides the name up and uncovers the summary.
+=title-bar
+  position: absolute
+  right: 0
+  bottom: 0
+  left: 0
+  text-align: center
+  background: rgba(51,51,51,0.75)
+
+  strong
+    display: block
+
+  .blurb-slide
+    display: grid
+    grid-template-rows: 0fr
+    transition: grid-template-rows 0.35s ease
+
+  .blurb-clip
+    display: block
+    min-height: 0
+    overflow: hidden
+
+  .project-blurb, .more-blurb
+    display: block
+    opacity: 0
+    transition: opacity 0.3s ease
+
+=blurb-open
+  grid-template-rows: 1fr !important
+
+  .project-blurb, .more-blurb
+    opacity: 1 !important
+
 // Main projects: original layout, two large pictures per row, slightly taller
 .project-container
   max-width: 1260px
@@ -88,18 +122,10 @@
         filter: grayscale(80%) brightness(0.9)
 
     .project-overlay
-      +position(absolute, 100% 0px null 0px)
-      height: 100%
-      background: fade-out(#333, 0.25)
-      text-align: center
-      +display(flex)
-      +flex-direction(column)
-      +align-items(center)
-      +justify-content(center)
+      +title-bar
 
       strong
-        display: block
-        padding: 15px
+        padding: 13px 6px
         color: white
         line-height: 1.2
         font:
@@ -107,14 +133,12 @@
           weight: 300
 
       .project-blurb
-        max-width: 420px
-        padding: 0 20px 10px
+        max-width: 460px
+        margin: 0 auto
+        padding: 0 20px 18px
         color: white
         font-size: 15px
         line-height: 1.45
-
-    &:hover .project-overlay
-      +position(absolute, 0px 0px null 0px)
 
 @media (max-width: 1320px)
   .project-container
@@ -161,37 +185,25 @@
     object-fit: cover
 
   .more-overlay
-    position: absolute
-    top: 0
-    right: 0
-    bottom: 0
-    left: 0
-    display: flex
-    flex-direction: column
-    justify-content: center
-    padding: 12px
-    text-align: center
-    color: white
-    background: rgba(40,40,40,0.72)
-    opacity: 0
-    transition: opacity 0.25s ease
+    +title-bar
 
     strong
-      font-size: 15px
-      line-height: 1.25
+      padding: 9px 8px
       color: white
+      line-height: 1.25
+      font:
+        size: 13.5px
+        weight: 300
 
-  .more-blurb
-    margin-top: 5px
-    font-size: 12px
-    line-height: 1.4
+    .more-blurb
+      padding: 0 10px 11px
+      color: white
+      font-size: 12px
+      line-height: 1.4
 
 =lit-tile
   transform: translateY(-3px)
   box-shadow: 0 6px 14px rgba(0,0,0,0.20), 0 5px 12px rgba(0,0,0,0.18)
-
-  .more-overlay
-    opacity: 1
 
 @media (hover: hover)
   .more-unit:hover
@@ -200,30 +212,19 @@
   .more-unit.is-dimmed:hover
     opacity: 0.6
 
+  .project-unit:hover .blurb-slide, .more-unit:hover .blurb-slide
+    +blurb-open
+
+// Same effect when moving through the page with the Tab key
 .more-unit:focus-visible
   +lit-tile
 
-// Phones and tablets can't hover, so names always show along the bottom
-@media (hover: none)
-  .project-container .project-unit .project-overlay
-    top: auto
-    bottom: 0
-    height: auto
+a:focus-visible .blurb-slide
+  +blurb-open
 
-    strong
-      padding: 9px 12px
-
-    .project-blurb
-      display: none
-
-  .more-unit .more-overlay
-    top: auto
-    padding: 10px 12px
-    text-align: left
-    opacity: 1
-
-  .more-unit .more-blurb
-    display: none
+@media (prefers-reduced-motion: reduce)
+  .blurb-slide, .blurb-slide .project-blurb, .blurb-slide .more-blurb
+    transition: none !important
 
 @media (max-width: 768px)
   .home-intro-text
